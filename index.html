@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Men Show — AI Agents Command Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="refresh-overlay" aria-hidden="true">
+    <div class="big-spinner"></div>
+    <p class="refresh-text">Refreshing dashboard...</p>
+  </div>
+
+  <a href="#create-agent" class="fab" aria-label="Jump to Create Agent">
+    <span class="fab-icon">+</span>
+    <span class="fab-text">Create Agent</span>
+  </a>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1 class="brand-name">One Men <span class="brand-accent">Show</span></h1>
+        <p class="brand-tagline">Command Center</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li class="has-dropdown">
+            <input type="checkbox" id="dept-toggle" class="dropdown-toggle">
+            <div class="nav-row">
+              <a href="#departments">Departments</a>
+              <label for="dept-toggle" class="dropdown-arrow" aria-label="Toggle departments menu">▾</label>
+            </div>
+            <ul class="dropdown">
+              <li><a href="#dept-marketing">Marketing</a></li>
+              <li><a href="#dept-sales">Sales</a></li>
+              <li><a href="#dept-retention">Customer Retention</a></li>
+              <li><a href="#dept-product">Product Development</a></li>
+            </ul>
+          </li>
+          <li><a href="#agent-list">Agent List</a></li>
+          <li><a href="#budget">Budget</a></li>
+          <li><a href="#human-review">Human Review</a></li>
+          <li><a href="#create-agent">Create Agent</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-user">
+        <img src="https://i.pravatar.cc/64?u=roi-razon" alt="Roi Razon">
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name">Roi Razon</span>
+          <span class="sidebar-user-role">CTO</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content">
+
+      <header class="header">
+        <div class="header-search">
+          <form action="#agent-list" class="header-search-form">
+            <input type="text" list="agent-suggestions" placeholder="Search agents..." aria-label="Search agents">
+          </form>
+          <datalist id="agent-suggestions">
+            <option value="Alex Chen — Marketing">
+            <option value="Maya Patel — Marketing">
+            <option value="Tom Wright — Marketing">
+            <option value="Sara Levy — Marketing">
+            <option value="Joera Mason — Sales">
+            <option value="Daniel Kim — Sales">
+            <option value="Yael Cohen — Sales">
+            <option value="Marcus Rivera — Sales">
+            <option value="Lin Wei — Customer Retention">
+            <option value="Noa Bar-On — Customer Retention">
+            <option value="Jamal Hayes — Customer Retention">
+            <option value="Priya Singh — Customer Retention">
+            <option value="Kenji Tanaka — Product Development">
+            <option value="Eli Goldberg — Product Development">
+            <option value="Aria Vasquez — Product Development">
+            <option value="Leah Friedman — Product Development">
+          </datalist>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn refresh-btn" aria-label="Refresh dashboard">
+            <span class="refresh-icon">↻</span>
+          </button>
+          <div class="notif-wrap">
+            <input type="checkbox" id="notif-toggle" class="notif-toggle">
+            <label for="notif-toggle" class="icon-btn notification-btn" aria-label="Notifications">
+              <span class="bell">🔔</span>
+              <span class="notification-badge"></span>
+            </label>
+            <div class="notif-panel">
+              <header class="notif-header">
+                <h4>Notifications</h4>
+                <span class="notif-count">3 new</span>
+              </header>
+              <ul class="notif-list">
+                <li>
+                  <span class="live-dot-pulse status-red"></span>
+                  <div>
+                    <p><b>Marketing dept exceeded budget</b> by 12%</p>
+                    <span class="notif-time">5 min ago</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="live-dot-pulse status-amber"></span>
+                  <div>
+                    <p><b>Marcus Rivera</b> execution failed — review needed</p>
+                    <span class="notif-time">2h ago</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="live-dot-pulse status-green"></span>
+                  <div>
+                    <p><b>Maya Patel</b> completed quarterly objective</p>
+                    <span class="notif-time">yesterday</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="header-avatar">
+            <img src="https://i.pravatar.cc/40?u=roi-razon" alt="Roi Razon">
+            <span class="live-dot"></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+
+        <section id="home" class="section section-home">
+          <div class="hero">
+            <p class="hero-eyebrow">The Command Center for Enterprise AI</p>
+            <h2 class="hero-title">Welcome to One Men Show</h2>
+            <p class="hero-lead">
+              One Men Show is the operating system for running an entire company on AI agents —
+              one human directing many specialized agents across departments. Deploy them, monitor
+              every execution in real time, and govern AI behavior with human-in-the-loop reviews.
+            </p>
+          </div>
+
+          <div class="features">
+            <article class="feature-card">
+              <span class="feature-icon">🚀</span>
+              <h3>Deploy</h3>
+              <p>Launch specialized agents in minutes. Pre-built templates for marketing, sales, retention, and engineering teams.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon">📊</span>
+              <h3>Monitor</h3>
+              <p>Real-time visibility into every agent execution. Token spend, success rate, and performance trends per department.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon">🛡️</span>
+              <h3>Govern</h3>
+              <p>Human-in-the-loop reviews, emergency stops, and budget guardrails. Trust through transparency, not blind automation.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="dashboard" class="section section-dashboard">
+          <h2 class="section-title">Dashboard</h2>
+
+          <div class="bento">
+
+            <article class="card card-stat card-active-agents">
+              <span class="card-help" data-tooltip="Currently active AI agents across all departments">?</span>
+              <p class="stat-label">Active Agents</p>
+              <p class="stat-value">24</p>
+            </article>
+
+            <article class="card card-stat card-total-executions">
+              <span class="card-help" data-tooltip="Total executions across all agents this month">?</span>
+              <p class="stat-label">Total Executions</p>
+              <p class="stat-value">12.5k</p>
+            </article>
+
+            <article class="card card-chart card-performance">
+              <span class="card-help" data-tooltip="Monthly execution count over the last 8 months">?</span>
+              <h3 class="card-title">Performance Trends</h3>
+              <div class="line-chart">
+                <svg viewBox="0 0 320 100" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="lineGrad" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.5"/>
+                      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="strokeGrad" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0%" stop-color="#8b5cf6"/>
+                      <stop offset="100%" stop-color="#3b82f6"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,72 C20,72 25,58 46,56 C70,54 70,44 91,46 C115,48 115,28 137,30 C160,32 165,52 183,50 C205,48 210,22 229,25 C250,28 255,40 274,38 C295,36 300,12 320,12 L320,100 L0,100 Z" fill="url(#lineGrad)"/>
+                  <path d="M0,72 C20,72 25,58 46,56 C70,54 70,44 91,46 C115,48 115,28 137,30 C160,32 165,52 183,50 C205,48 210,22 229,25 C250,28 255,40 274,38 C295,36 300,12 320,12" stroke="url(#strokeGrad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+                <div class="line-chart-labels">
+                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-progress">
+              <span class="card-help" data-tooltip="Overall completion rate this quarter">?</span>
+              <h3 class="card-title">All Progress</h3>
+              <div class="gauge">
+                <div class="gauge-ring">
+                  <div class="gauge-inner">
+                    <div class="gauge-value">89.05<small>%</small></div>
+                    <div class="gauge-sub">All Progress</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-activity">
+              <span class="card-help" data-tooltip="Latest events across the system">?</span>
+              <h3 class="card-title">Recent Activity</h3>
+              <ul class="activity-list">
+                <li>
+                  <img src="https://i.pravatar.cc/32?u=alex-chen" alt="">
+                  <div>
+                    <p>Alex Chen completed quarterly CAC report</p>
+                    <span class="activity-time">2 hours ago</span>
+                  </div>
+                </li>
+                <li>
+                  <img src="https://i.pravatar.cc/32?u=joera-mason" alt="">
+                  <div>
+                    <p>Joera Mason started outreach to 200 prospects</p>
+                    <span class="activity-time">5 hours ago</span>
+                  </div>
+                </li>
+                <li>
+                  <img src="https://i.pravatar.cc/32?u=marcus-rivera" alt="">
+                  <div>
+                    <p>Marcus Rivera execution failed — review needed</p>
+                    <span class="activity-time">yesterday</span>
+                  </div>
+                </li>
+                <li>
+                  <img src="https://i.pravatar.cc/32?u=lin-wei" alt="">
+                  <div>
+                    <p>Lin Wei flagged 3 at-risk accounts</p>
+                    <span class="activity-time">2 days ago</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="card-refresh-row">
+                <button class="card-refresh-btn" type="button">↻ Refresh activity</button>
+                <span class="card-refresh-anim">
+                  <span class="inline-spinner"></span>
+                  <span>Refreshing...</span>
+                </span>
+              </div>
+            </article>
+
+            <article class="card card-system-status">
+              <span class="card-help" data-tooltip="Real-time health of core platform services">?</span>
+              <h3 class="card-title">System Status</h3>
+              <ul class="status-list">
+                <li>
+                  <span class="live-dot-pulse status-green"></span>
+                  <div class="status-text">
+                    <span class="status-name">API Gateway</span>
+                    <span class="status-meta">Operational · 142ms p99</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="live-dot-pulse status-green"></span>
+                  <div class="status-text">
+                    <span class="status-name">Worker Pool</span>
+                    <span class="status-meta">12 active workers</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="live-dot-pulse status-amber"></span>
+                  <div class="status-text">
+                    <span class="status-name">Job Queue</span>
+                    <span class="status-meta">High load · 247 pending</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+        </section>
+
+        <section id="departments" class="section section-departments">
+          <h2 class="section-title">Departments</h2>
+
+          <article id="dept-marketing" class="dept">
+            <h3 class="dept-title">Marketing Department</h3>
+            <div class="table-wrap">
+              <table class="dept-table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>Objective</th>
+                    <th>Planned Steps</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                    <th>Tokens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=alex-chen" alt="Alex Chen">
+                      <div class="agent-info">
+                        <span class="agent-name"><span class="live-dot-pulse status-green agent-live"></span>Alex Chen</span>
+                        <span class="agent-role">Brand Lead</span>
+                      </div>
+                    </td>
+                    <td>Reduce CAC from $100 to $30</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Run A/B tests on top 5 landing pages</li>
+                          <li>Refine ICP based on conversion data</li>
+                          <li>Reduce paid spend on low channels</li>
+                          <li>Launch retargeting flow for warm leads</li>
+                          <li>Quarterly CAC trajectory report</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-working" data-tooltip="Currently executing">Working</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">24,830</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=maya-patel" alt="Maya Patel">
+                      <div class="agent-info">
+                        <span class="agent-name">Maya Patel</span>
+                        <span class="agent-role">Content Strategist</span>
+                      </div>
+                    </td>
+                    <td>Grow organic blog traffic 3x</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Build Q3 content calendar — 36 articles</li>
+                          <li>Auto-generate keyword-targeted drafts</li>
+                          <li>Editor-in-chief review queue</li>
+                          <li>Publish 12 pieces per week</li>
+                          <li>Measure organic uplift weekly</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-complete" data-tooltip="Goal achieved">Complete</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">18,420</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=tom-wright" alt="Tom Wright">
+                      <div class="agent-info">
+                        <span class="agent-name">Tom Wright</span>
+                        <span class="agent-role">SEO Specialist</span>
+                      </div>
+                    </td>
+                    <td>Top-3 rankings for 20 keywords</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Audit current keyword positions</li>
+                          <li>Identify top-20 winnable keywords</li>
+                          <li>Build topic clusters around each</li>
+                          <li>Internal linking refresh sweep</li>
+                          <li>Monthly ranking report</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-planning" data-tooltip="Drafting next steps">Planning</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">9,150</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=sara-levy" alt="Sara Levy">
+                      <div class="agent-info">
+                        <span class="agent-name"><span class="live-dot-pulse status-green agent-live"></span>Sara Levy</span>
+                        <span class="agent-role">Social Media</span>
+                      </div>
+                    </td>
+                    <td>Engagement rate +40%</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Test 30 ad creatives weekly</li>
+                          <li>Cross-post to 4 platforms in parallel</li>
+                          <li>Auto-respond to mentions</li>
+                          <li>Identify top-3 viral formats</li>
+                          <li>Quarterly engagement scorecard</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-working" data-tooltip="Currently executing">Working</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">31,200</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article id="dept-sales" class="dept">
+            <h3 class="dept-title">Sales Department</h3>
+            <div class="table-wrap">
+              <table class="dept-table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>Objective</th>
+                    <th>Planned Steps</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                    <th>Tokens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=joera-mason" alt="Joera Mason">
+                      <div class="agent-info">
+                        <span class="agent-name"><span class="live-dot-pulse status-green agent-live"></span>Joera Mason</span>
+                        <span class="agent-role">Enterprise AE</span>
+                      </div>
+                    </td>
+                    <td>Close 50 enterprise deals this year</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Build target list of 200 prospects</li>
+                          <li>Personalized outreach per persona</li>
+                          <li>Multi-thread 3+ stakeholders/account</li>
+                          <li>Coordinate technical evaluation</li>
+                          <li>Negotiate annual contracts</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-working" data-tooltip="Currently executing">Working</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">42,180</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=daniel-kim" alt="Daniel Kim">
+                      <div class="agent-info">
+                        <span class="agent-name">Daniel Kim</span>
+                        <span class="agent-role">Inbound AE</span>
+                      </div>
+                    </td>
+                    <td>Convert 25% of inbound demos</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Score inbound leads by fit + intent</li>
+                          <li>Auto-route to AE within 5 minutes</li>
+                          <li>Demo agenda customized per use case</li>
+                          <li>Follow-up sequence post-demo</li>
+                          <li>Pipeline forecast review</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-pending" data-tooltip="Awaiting human approval">Awaiting</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">12,540</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=yael-cohen" alt="Yael Cohen">
+                      <div class="agent-info">
+                        <span class="agent-name">Yael Cohen</span>
+                        <span class="agent-role">Account Executive</span>
+                      </div>
+                    </td>
+                    <td>Upsell existing accounts $2M ARR</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Identify top-50 expansion accounts</li>
+                          <li>Map current usage gaps per account</li>
+                          <li>Build expansion-fit playbook</li>
+                          <li>Schedule strategic reviews</li>
+                          <li>Negotiate uplift contracts</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-complete" data-tooltip="Goal achieved">Complete</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">28,600</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=marcus-rivera" alt="Marcus Rivera">
+                      <div class="agent-info">
+                        <span class="agent-name">Marcus Rivera</span>
+                        <span class="agent-role">SDR</span>
+                      </div>
+                    </td>
+                    <td>Book 200 qualified meetings/quarter</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Daily prospecting cadence — 80 touches</li>
+                          <li>LinkedIn + email + phone multi-channel</li>
+                          <li>Qualify on BANT framework</li>
+                          <li>Hand off SQLs to AE</li>
+                          <li>Weekly pipeline review</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-error" data-tooltip="Execution failed — review logs">Error</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">7,820</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article id="dept-retention" class="dept">
+            <h3 class="dept-title">Customer Retention Department</h3>
+            <div class="table-wrap">
+              <table class="dept-table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>Objective</th>
+                    <th>Planned Steps</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                    <th>Tokens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=lin-wei" alt="Lin Wei">
+                      <div class="agent-info">
+                        <span class="agent-name"><span class="live-dot-pulse status-green agent-live"></span>Lin Wei</span>
+                        <span class="agent-role">Success Manager</span>
+                      </div>
+                    </td>
+                    <td>Reduce churn from 8% to 3%</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Identify at-risk accounts via signals</li>
+                          <li>Trigger health-score alerts to CSMs</li>
+                          <li>Run save-conversation playbook</li>
+                          <li>Document churn reasons quarterly</li>
+                          <li>Roadmap input on top-3 drivers</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-working" data-tooltip="Currently executing">Working</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">33,440</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=noa-bar-on" alt="Noa Bar-On">
+                      <div class="agent-info">
+                        <span class="agent-name">Noa Bar-On</span>
+                        <span class="agent-role">Onboarding Lead</span>
+                      </div>
+                    </td>
+                    <td>Time-to-value under 7 days</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Send pre-kickoff prep checklist</li>
+                          <li>Live kickoff within 48h of signature</li>
+                          <li>Milestone tracker per customer</li>
+                          <li>Weekly check-ins for first 30 days</li>
+                          <li>Graduation review at day 60</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-complete" data-tooltip="Goal achieved">Complete</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">15,670</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=jamal-hayes" alt="Jamal Hayes">
+                      <div class="agent-info">
+                        <span class="agent-name"><span class="live-dot-pulse status-green agent-live"></span>Jamal Hayes</span>
+                        <span class="agent-role">Support Lead</span>
+                      </div>
+                    </td>
+                    <td>Maintain CSAT 4.5+</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Triage incoming tickets by priority</li>
+                          <li>SLA enforcement P1 (&lt;1h response)</li>
+                          <li>Knowledge base auto-suggestions</li>
+                          <li>Escalation path for P0 incidents</li>
+                          <li>Post-mortem on negative CSATs</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-working" data-tooltip="Currently executing">Working</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">22,180</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=priya-singh" alt="Priya Singh">
+                      <div class="agent-info">
+                        <span class="agent-name">Priya Singh</span>
+                        <span class="agent-role">Renewals</span>
+                      </div>
+                    </td>
+                    <td>95% renewal rate this year</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>90-day pre-renewal outreach</li>
+                          <li>Usage trend report per account</li>
+                          <li>Pricing negotiation prep</li>
+                          <li>Upsell opportunity scan</li>
+                          <li>Closed-won/lost analysis</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-planning" data-tooltip="Drafting next steps">Planning</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">8,970</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article id="dept-product" class="dept">
+            <h3 class="dept-title">Product Development Department</h3>
+            <div class="table-wrap">
+              <table class="dept-table">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>Objective</th>
+                    <th>Planned Steps</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                    <th>Tokens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=kenji-tanaka" alt="Kenji Tanaka">
+                      <div class="agent-info">
+                        <span class="agent-name"><span class="live-dot-pulse status-green agent-live"></span>Kenji Tanaka</span>
+                        <span class="agent-role">Backend Lead</span>
+                      </div>
+                    </td>
+                    <td>Reduce API p99 latency 60%</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Profile current p99 hot paths</li>
+                          <li>Add Redis caching layer</li>
+                          <li>Optimize database query plans</li>
+                          <li>Move heavy compute to background</li>
+                          <li>Load-test against latency targets</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-working" data-tooltip="Currently executing">Working</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">38,920</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=eli-goldberg" alt="Eli Goldberg">
+                      <div class="agent-info">
+                        <span class="agent-name">Eli Goldberg</span>
+                        <span class="agent-role">Frontend</span>
+                      </div>
+                    </td>
+                    <td>Refactor design system v2</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Audit existing component coverage</li>
+                          <li>Migrate to design tokens</li>
+                          <li>Build Storybook documentation</li>
+                          <li>Phase out legacy components</li>
+                          <li>Component testing coverage</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-pending" data-tooltip="Awaiting human approval">Awaiting</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">16,250</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=aria-vasquez" alt="Aria Vasquez">
+                      <div class="agent-info">
+                        <span class="agent-name"><span class="live-dot-pulse status-green agent-live"></span>Aria Vasquez</span>
+                        <span class="agent-role">ML Engineer</span>
+                      </div>
+                    </td>
+                    <td>Train and ship model v2</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Curate training dataset (1M samples)</li>
+                          <li>Run distributed training on cluster</li>
+                          <li>Evaluate against benchmark suite</li>
+                          <li>Fine-tune hyperparameters</li>
+                          <li>A/B test against v1 in production</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-working" data-tooltip="Currently executing">Working</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">51,840</td>
+                  </tr>
+                  <tr>
+                    <td class="agent-cell">
+                      <img src="https://i.pravatar.cc/40?u=leah-friedman" alt="Leah Friedman">
+                      <div class="agent-info">
+                        <span class="agent-name">Leah Friedman</span>
+                        <span class="agent-role">QA Lead</span>
+                      </div>
+                    </td>
+                    <td>Achieve 90% test coverage</td>
+                    <td>
+                      <div class="steps-scroll">
+                        <ol class="steps-list">
+                          <li>Audit current test coverage gaps</li>
+                          <li>Build E2E tests for critical paths</li>
+                          <li>Set CI threshold to block &lt;90%</li>
+                          <li>Monthly flaky-test cleanup</li>
+                          <li>Quarterly quality scorecard</li>
+                        </ol>
+                      </div>
+                    </td>
+                    <td><span class="status-badge status-error" data-tooltip="Execution failed — review logs">Error</span></td>
+                    <td class="action-cell"><button class="action-btn" type="button" data-tooltip="Edit configuration">✎</button><button class="action-btn" type="button" data-tooltip="Ask agent a question">?</button><button class="action-btn" type="button" data-tooltip="Invite to multi-agent discussion">⇆</button></td>
+                    <td class="tokens-cell">11,330</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="agent-list" class="section section-agent-list">
+          <h2 class="section-title">Agent List</h2>
+          <p class="section-lead">All 16 deployed agents. Use the search bar above for autocomplete — clicking a card jumps and highlights it.</p>
+
+          <div class="agent-grid">
+            <article id="agent-alex-chen" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=alex-chen" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name"><span class="live-dot-pulse status-green agent-live"></span>Alex Chen</h3>
+                <p class="agent-list-role">Brand Lead · Marketing</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">GPT-4o</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">12 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-maya-patel" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=maya-patel" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Maya Patel</h3>
+                <p class="agent-list-role">Content Strategist · Marketing</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Claude 3 Opus</span>
+                  <span class="meta-tag meta-cloud">Cloud</span>
+                  <span class="meta-tag">8 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-tom-wright" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=tom-wright" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Tom Wright</h3>
+                <p class="agent-list-role">SEO Specialist · Marketing</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">GPT-4o</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">5 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-sara-levy" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=sara-levy" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name"><span class="live-dot-pulse status-green agent-live"></span>Sara Levy</h3>
+                <p class="agent-list-role">Social Media · Marketing</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Gemini Pro</span>
+                  <span class="meta-tag meta-cloud">Cloud</span>
+                  <span class="meta-tag">14 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-joera-mason" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=joera-mason" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name"><span class="live-dot-pulse status-green agent-live"></span>Joera Mason</h3>
+                <p class="agent-list-role">Enterprise AE · Sales</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Claude 3 Opus</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">22 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-daniel-kim" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=daniel-kim" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Daniel Kim</h3>
+                <p class="agent-list-role">Inbound AE · Sales</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">GPT-4o</span>
+                  <span class="meta-tag meta-cloud">Cloud</span>
+                  <span class="meta-tag">11 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-yael-cohen" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=yael-cohen" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Yael Cohen</h3>
+                <p class="agent-list-role">Account Executive · Sales</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Claude 3 Opus</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">18 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-marcus-rivera" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=marcus-rivera" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Marcus Rivera</h3>
+                <p class="agent-list-role">SDR · Sales</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">GPT-4o</span>
+                  <span class="meta-tag meta-cloud">Cloud</span>
+                  <span class="meta-tag">7 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-lin-wei" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=lin-wei" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name"><span class="live-dot-pulse status-green agent-live"></span>Lin Wei</h3>
+                <p class="agent-list-role">Success Manager · Customer Retention</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Gemini Pro</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">16 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-noa-bar-on" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=noa-bar-on" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Noa Bar-On</h3>
+                <p class="agent-list-role">Onboarding Lead · Customer Retention</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">GPT-4o</span>
+                  <span class="meta-tag meta-cloud">Cloud</span>
+                  <span class="meta-tag">9 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-jamal-hayes" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=jamal-hayes" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name"><span class="live-dot-pulse status-green agent-live"></span>Jamal Hayes</h3>
+                <p class="agent-list-role">Support Lead · Customer Retention</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Claude 3 Opus</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">24 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-priya-singh" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=priya-singh" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Priya Singh</h3>
+                <p class="agent-list-role">Renewals · Customer Retention</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">GPT-4o</span>
+                  <span class="meta-tag meta-cloud">Cloud</span>
+                  <span class="meta-tag">6 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-kenji-tanaka" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=kenji-tanaka" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name"><span class="live-dot-pulse status-green agent-live"></span>Kenji Tanaka</h3>
+                <p class="agent-list-role">Backend Lead · Product Development</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Claude 3 Opus</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">31 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-eli-goldberg" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=eli-goldberg" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Eli Goldberg</h3>
+                <p class="agent-list-role">Frontend · Product Development</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">GPT-4o</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">14 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-aria-vasquez" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=aria-vasquez" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name"><span class="live-dot-pulse status-green agent-live"></span>Aria Vasquez</h3>
+                <p class="agent-list-role">ML Engineer · Product Development</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Gemini Pro</span>
+                  <span class="meta-tag meta-local">Local</span>
+                  <span class="meta-tag">47 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+
+            <article id="agent-leah-friedman" class="agent-list-card">
+              <img src="https://i.pravatar.cc/56?u=leah-friedman" alt="">
+              <div class="agent-list-info">
+                <h3 class="agent-list-name">Leah Friedman</h3>
+                <p class="agent-list-role">QA Lead · Product Development</p>
+                <div class="agent-list-meta">
+                  <span class="meta-tag">Claude 3 Opus</span>
+                  <span class="meta-tag meta-cloud">Cloud</span>
+                  <span class="meta-tag">10 datasets</span>
+                </div>
+                <a href="#agent-list" class="ds-link">Open dataset →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="budget" class="section section-budget">
+          <h2 class="section-title">Budget</h2>
+          <p class="section-lead">Daily token spend per department vs allocated budget. Departments over budget pulse red.</p>
+
+          <div class="budget-list">
+            <article class="budget-row-item budget-over">
+              <div class="budget-meta">
+                <span class="live-dot-pulse status-red"></span>
+                <span class="budget-name">Marketing</span>
+                <span class="budget-pct">112%</span>
+              </div>
+              <div class="budget-bar">
+                <div class="budget-fill" style="--w: 100%"></div>
+              </div>
+              <div class="budget-numbers">
+                <span>2.24M / 2.0M tokens</span>
+                <span class="budget-warn">Over budget by 240K</span>
+              </div>
+            </article>
+
+            <article class="budget-row-item">
+              <div class="budget-meta">
+                <span class="live-dot-pulse status-green"></span>
+                <span class="budget-name">Sales</span>
+                <span class="budget-pct">78%</span>
+              </div>
+              <div class="budget-bar">
+                <div class="budget-fill" style="--w: 78%"></div>
+              </div>
+              <div class="budget-numbers">
+                <span>1.56M / 2.0M tokens</span>
+                <span>440K remaining</span>
+              </div>
+            </article>
+
+            <article class="budget-row-item">
+              <div class="budget-meta">
+                <span class="live-dot-pulse status-green"></span>
+                <span class="budget-name">Customer Retention</span>
+                <span class="budget-pct">52%</span>
+              </div>
+              <div class="budget-bar">
+                <div class="budget-fill" style="--w: 52%"></div>
+              </div>
+              <div class="budget-numbers">
+                <span>780K / 1.5M tokens</span>
+                <span>720K remaining</span>
+              </div>
+            </article>
+
+            <article class="budget-row-item">
+              <div class="budget-meta">
+                <span class="live-dot-pulse status-amber"></span>
+                <span class="budget-name">Product Development</span>
+                <span class="budget-pct">91%</span>
+              </div>
+              <div class="budget-bar">
+                <div class="budget-fill" style="--w: 91%"></div>
+              </div>
+              <div class="budget-numbers">
+                <span>2.73M / 3.0M tokens</span>
+                <span>270K remaining</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="human-review" class="section section-human-review">
+          <h2 class="section-title">Human Review</h2>
+          <p class="section-lead">Report on an agent's behavior — output quality, process, cost, or security concerns. Feedback feeds directly into our governance dashboard.</p>
+
+          <form class="hr-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="632e3195-cfec-4b7d-9f99-94dba511e049">
+            <input type="hidden" name="subject" value="One Men Show — Human Review Submission">
+            <input type="hidden" name="from_name" value="One Men Show Command Center">
+
+            <div class="form-group">
+              <label for="hr-agent">Agent name</label>
+              <input type="text" id="hr-agent" name="agent" list="agent-names-only" placeholder="Type or pick an existing agent" pattern="(Alex Chen|Maya Patel|Tom Wright|Sara Levy|Joera Mason|Daniel Kim|Yael Cohen|Marcus Rivera|Lin Wei|Noa Bar-On|Jamal Hayes|Priya Singh|Kenji Tanaka|Eli Goldberg|Aria Vasquez|Leah Friedman)" title="Please choose an existing agent from the suggestion list. The agent name must match exactly." required>
+              <datalist id="agent-names-only">
+                <option value="Alex Chen">
+                <option value="Maya Patel">
+                <option value="Tom Wright">
+                <option value="Sara Levy">
+                <option value="Joera Mason">
+                <option value="Daniel Kim">
+                <option value="Yael Cohen">
+                <option value="Marcus Rivera">
+                <option value="Lin Wei">
+                <option value="Noa Bar-On">
+                <option value="Jamal Hayes">
+                <option value="Priya Singh">
+                <option value="Kenji Tanaka">
+                <option value="Eli Goldberg">
+                <option value="Aria Vasquez">
+                <option value="Leah Friedman">
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="hr-email">Your email</label>
+              <input type="email" id="hr-email" name="email" placeholder="you@boba.ai" required>
+            </div>
+
+            <fieldset class="form-group form-group-fieldset">
+              <legend>Category</legend>
+              <div class="radio-row">
+                <label class="check-label"><input type="radio" name="category" value="output" required><span>Output quality</span></label>
+                <label class="check-label"><input type="radio" name="category" value="process"><span>Process</span></label>
+                <label class="check-label"><input type="radio" name="category" value="cost"><span>Cost</span></label>
+                <label class="check-label"><input type="radio" name="category" value="security"><span>Security</span></label>
+                <label class="check-label"><input type="radio" name="category" value="other"><span>Other</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group form-group-fieldset">
+              <legend>Type</legend>
+              <div class="radio-row">
+                <label class="check-label"><input type="radio" name="type" value="incident" required><span>One-time incident</span></label>
+                <label class="check-label"><input type="radio" name="type" value="trend"><span>Ongoing trend</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group form-group-fieldset">
+              <legend>Sentiment</legend>
+              <div class="radio-row">
+                <label class="check-label"><input type="radio" name="sentiment" value="positive" required><span>Positive</span></label>
+                <label class="check-label"><input type="radio" name="sentiment" value="negative"><span>Negative</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="hr-description">Description</label>
+              <textarea id="hr-description" name="description" rows="4" placeholder="What happened? What did you observe?" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="emergency-label">
+                <input type="checkbox" name="emergency_stop" class="emergency-check">
+                <span class="emergency-text">Emergency stop — halt this agent immediately on submission</span>
+              </label>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+              <span class="form-hint">By submitting you agree to our terms.</span>
+            </div>
+          </form>
+        </section>
+
+        <section id="create-agent" class="section section-create-agent">
+          <h2 class="section-title">Create New Agent</h2>
+          <p class="section-lead">Provision a new AI agent. Define its role, language model, scope, and budget.</p>
+
+          <form class="ca-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="632e3195-cfec-4b7d-9f99-94dba511e049">
+            <input type="hidden" name="subject" value="One Men Show — New Agent Created">
+            <input type="hidden" name="from_name" value="One Men Show Command Center">
+
+            <div class="form-group">
+              <label for="ca-name">Agent name</label>
+              <input type="text" id="ca-name" name="name" placeholder="e.g. Sales Outreach Bot" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ca-model">AI model</label>
+              <select id="ca-model" name="model" required>
+                <option value="">Select a model</option>
+                <option value="gpt-4o">GPT-4o</option>
+                <option value="claude-3-opus">Claude 3 Opus</option>
+                <option value="gemini-pro">Gemini Pro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ca-reports-to">Reports to</label>
+              <select id="ca-reports-to" name="reports_to" required>
+                <option value="">Select reporting line</option>
+                <option value="cto-human">CTO Roi Razon (Human)</option>
+                <option value="cto-agent">Boba (CTO Agent)</option>
+                <option value="dept-manager">Department Manager</option>
+              </select>
+            </div>
+
+            <fieldset class="form-group form-group-fieldset">
+              <legend>Department</legend>
+              <div class="checkbox-row">
+                <label class="check-label"><input type="checkbox" name="dept[]" value="marketing"><span>Marketing</span></label>
+                <label class="check-label"><input type="checkbox" name="dept[]" value="sales"><span>Sales</span></label>
+                <label class="check-label"><input type="checkbox" name="dept[]" value="retention"><span>Customer Retention</span></label>
+                <label class="check-label"><input type="checkbox" name="dept[]" value="product"><span>Product Development</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="ca-budget">Daily token budget</label>
+              <div class="budget-number-row">
+                <input type="number" id="ca-budget" name="budget" min="0" max="5000000" step="10000" value="1000000" required>
+                <span class="budget-suffix">tokens / day</span>
+              </div>
+              <p class="budget-hint">Range 0–5,000,000 tokens. Use up/down arrows or type a value directly.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="ca-parallel">Max parallel tasks</label>
+              <input type="number" id="ca-parallel" name="max_parallel" min="1" max="50" step="1" value="5" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ca-email">Notification email</label>
+              <input type="email" id="ca-email" name="email" placeholder="alerts@boba.ai" required>
+            </div>
+
+            <div class="form-group form-group-toggle">
+              <label class="toggle-row">
+                <span class="toggle-row-label">Activate immediately on creation</span>
+                <span class="toggle">
+                  <input type="checkbox" name="activate_now" checked>
+                  <span class="toggle-slider"></span>
+                </span>
+              </label>
+              <p class="form-hint">Toggle off to provision the agent in paused state for review before launch.</p>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Create Agent</button>
+              <span class="form-hint">Make sure all required fields are filled before submitting.</span>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>
